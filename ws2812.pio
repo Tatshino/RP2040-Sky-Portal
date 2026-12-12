@@ -1,0 +1,10 @@
+.program ws2812
+.side_set 1
+.wrap_target
+bit:
+    out x, 1        side 0 [2]
+    jmp !x lo       side 1 [1]
+    jmp bit         side 1 [4]
+lo:
+    nop             side 0 [4]
+.wrap
